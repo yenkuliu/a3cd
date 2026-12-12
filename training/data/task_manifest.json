@@ -1,0 +1,9 @@
+{
+  "trainedThrough": "2023-12-31",
+  "sha256": {
+    "daily_features.csv.gz": "7a11c970a485098c846894174f14701f8f804c7e30212335b155c809a4751e5b",
+    "roles.csv.gz": "1a7da193634e9cabffb03b0464ec9c66f2a9f48aeee5ccb7d5a0f238c6a9d0f9",
+    "market_tasks.npz": "188bb781adbe9c0c16720a4864c476cf55ed668af67c8c6857a7a4d762744453",
+    "task_scaler.json": "71ea674ea846cb374a5af63a237df53c8988856de3561625ec1b63e77112f153"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "a3cd-newsroom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/verify_news.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

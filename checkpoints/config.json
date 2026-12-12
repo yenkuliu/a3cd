@@ -1,0 +1,27 @@
+{
+  "architecture": "dynamic-expert-routing",
+  "trainedThrough": "2023-12-31",
+  "seeds": [
+    191,
+    223,
+    251
+  ],
+  "methods": [
+    "hybrid_a3cd",
+    "full",
+    "joint_soft",
+    "real_only",
+    "hybrid_ppo",
+    "buy_hold"
+  ],
+  "fee": 0.0005,
+  "routing": {
+    "window": 24,
+    "minimum": 10,
+    "downside": 0.4796408029508652,
+    "caution": 0.7986143540723861,
+    "edge_bps": 3.8157478268370313,
+    "cap": 0.30829672556162124,
+    "vote_power": 2.6163879300143433
+  }
+}

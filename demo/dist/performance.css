@@ -1,0 +1,111 @@
+figure.market {
+  display: block;
+  align-self: center;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.performance-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .15rem .5rem;
+  font-weight: 650;
+  font-size: .95rem;
+  color: var(--ink);
+}
+
+.performance-title time {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 450;
+}
+
+.performance-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  margin: .55rem 0 .35rem;
+  gap: .55rem;
+}
+
+.performance-metric dt {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: .81rem;
+}
+
+.performance-metric:is(.original, .replacement) dt::before {
+  display: inline-block;
+  width: .72rem;
+  border-top: 2px solid #4e5364;
+  content: '';
+}
+
+.performance-metric.replacement dt::before {
+  border-top: 2px dashed var(--blue);
+}
+
+.performance-metric dd {
+  margin: .15rem 0 0;
+  font: 500 clamp(1.18rem, 2.1vw, 1.85rem)/1.18 var(--display);
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+
+.performance-metric.replacement dd, .reference-returns strong {
+  color: var(--blue);
+}
+
+.performance-metric.difference dd {
+  font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+}
+
+figure.market > .performance-curve {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+}
+
+.performance-curve text {
+  fill: #545761;
+  font: 11.5px var(--sans);
+}
+
+.performance-grid {stroke: #c9c9ca; stroke-dasharray: 2.5 4;}
+.performance-zero {stroke: #a5a6aa;}
+.publication-marker {stroke: #7f8594; stroke-dasharray: 2 2;}
+.performance-curve .publication-label {fill: #484d58; font-weight: 600;}
+.performance-curve path {stroke-linejoin: round;}
+.curve-original {stroke: #52586b; stroke-width: 2;}
+.curve-replacement {stroke: #3a5acc; stroke-width: 2.2; stroke-dasharray: 4 2.5;}
+
+.performance-reference {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .5rem;
+  margin-top: .45rem;
+  border-top: 1px solid var(--rule);
+  padding-top: .42rem;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.reference-returns {color: var(--ink); white-space: nowrap;}
+.reference-returns strong {font-weight: 600;}
+.reference-arrow {color: var(--muted);}
+
+@media (max-width: 680px) {
+  .performance-metrics {grid-template-columns: 1fr 1fr auto;}
+  .performance-metric dd {font-size: 1.43rem;}
+  figure.market > .performance-curve {max-height: 110px;}
+}

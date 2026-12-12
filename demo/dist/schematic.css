@@ -1,0 +1,135 @@
+.model-schematic {
+  --sc-ink: #283750;
+  --sc-muted: #4c5d73;
+  --sc-line: #8294ab;
+  --sc-rule: #d7dee7;
+  --sc-accent: #2b4ca4;
+  --sc-signal: #315de0;
+  min-width: 0;
+}
+
+.sc-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.sc-diagram[data-layout="narrow"] {max-width: 460px}
+.sc-diagram text {
+  fill: var(--sc-ink);
+  pointer-events: none;
+  user-select: none;
+}
+.sc-heading {font: 620 16px var(--display)}
+.sc-label {font-size: 13px; font-weight: 550}
+.sc-diagram .sc-small {
+  fill: var(--sc-muted);
+  font-size: 11px;
+  font-weight: 480;
+}
+.sc-diagram .sc-number {
+  fill: var(--sc-ink);
+  font: 550 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.sc-diagram .sc-target {
+  fill: #243b61;
+  font: 620 18px var(--display);
+  letter-spacing: -.035em;
+  transform: translateY(2px);
+}
+.sc-diagram [data-share][data-winner="true"] {fill: #1e3b7a; font-weight: 700}
+.sc-diagram[data-layout="narrow"] .sc-heading {font-size: 14px}
+.sc-diagram[data-layout="narrow"] .sc-part .sc-small {transform: translateY(2px)}
+.sc-region {cursor: pointer; outline: none}
+.sc-hit {fill: transparent; pointer-events: all}
+.sc-region-bg {
+  fill: #f8f9fb;
+  stroke: var(--sc-rule);
+  stroke-width: 1;
+}
+.sc-node {
+  fill: white;
+  stroke: #a7b5c6;
+  stroke-width: 1.1;
+}
+.sc-fixed {fill: #f1f3f5; stroke: #97a5b6; stroke-dasharray: 3 2.5}
+.sc-glyph {
+  fill: none;
+  stroke: #61758f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-junction {fill: var(--sc-line)}
+.sc-rail,.sc-bar-bg {fill: #e0e6ed}
+.sc-bar {fill: #7186ab}
+.sc-bar[data-winner="true"] {fill: #3b557d}
+.sc-output {fill: #e6ebf3; stroke: #8a9ab0; stroke-width: 1.3}
+.sc-wire,.sc-travel {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.sc-wire {stroke: var(--sc-line); stroke-width: 1.4}
+.sc-arrow {fill: var(--sc-line); stroke: none; pointer-events: none}
+.sc-travel {opacity: 0; stroke: var(--sc-signal); stroke-width: 2.6}
+
+.sc-region:hover .sc-region-bg {stroke: #879bc1}
+.sc-region[data-active="true"] .sc-region-bg,
+.sc-region[data-running="true"] .sc-region-bg {
+  fill: #e7eeff;
+  stroke: #5977ba;
+  stroke-width: 1.8;
+}
+.sc-region[data-active="true"] .sc-heading,
+.sc-region[data-running="true"] .sc-heading {fill: #203e8a}
+.sc-region[data-active="true"] .sc-node {stroke: #7791c4}
+.sc-region[data-active="true"] .sc-glyph {stroke: var(--sc-accent)}
+.sc-region[data-active="true"] .sc-bar {fill: #4b68ad}
+.sc-region[data-active="true"] .sc-bar[data-winner="true"] {fill: #203f8d}
+.sc-region[data-active="true"] .sc-output {
+  fill: #dbe5ff;
+  stroke: var(--sc-accent);
+  stroke-width: 2;
+}
+.sc-region[data-active="true"] .sc-target {fill: #1c3980}
+.sc-policy[data-selected="true"] > rect:first-of-type {
+  fill: #dce6ff;
+  stroke: var(--sc-signal);
+  stroke-width: 1.7;
+}
+.sc-link[data-active="true"] .sc-wire,
+.sc-link[data-running="true"] .sc-wire {stroke: #4b6cc0; stroke-width: 2}
+.sc-link[data-active="true"] .sc-arrow,
+.sc-link[data-running="true"] .sc-arrow,
+.sc-link[data-active="true"] .sc-junction {fill: var(--sc-accent)}
+.sc-region[data-running="true"] .sc-region-bg {stroke: var(--sc-signal); stroke-width: 2.1}
+.sc-part[data-focus="true"] .sc-node {
+  fill: #dce6ff;
+  stroke: var(--sc-signal);
+  stroke-width: 2;
+}
+.sc-part[data-focus="true"] .sc-label {fill: #1e3b83; font-weight: 650}
+.sc-link[data-running="true"] .sc-travel {
+  opacity: 1;
+  stroke-dasharray: 6 22;
+  animation: sc-travel .85s linear infinite;
+}
+@keyframes sc-travel {to {stroke-dashoffset: -28}}
+.sc-region:focus-visible .sc-region-bg {
+  stroke: #163674;
+  stroke-width: 2.6;
+  stroke-dasharray: 5 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-link[data-running="true"] .sc-travel {animation: none; opacity: 0}
+}
+@media (max-width: 440px) {
+  .sc-diagram[data-layout="narrow"] {
+    width: calc(100% + .8rem);
+    margin-inline: -.4rem;
+  }
+}

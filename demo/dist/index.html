@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Replace a 2026 S&amp;P 500 trading day’s news with one story and replay the A3CD model’s decision and execution.">
+  <title>A3CD Newsroom</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./results.css">
+  <link rel="stylesheet" href="./performance.css">
+  <link rel="stylesheet" href="./flow.css">
+  <link rel="stylesheet" href="./schematic.css">
+</head>
+<body>
+  <a class="skip" href="#desk" data-t="skip">跳至編輯台</a>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.7 4.1 5.2 5.2M4 20l5.1-1.1L20.2 7.8a2 2 0 0 0 0-2.8l-1.1-1.2a2 2 0 0 0-2.9 0L5.1 14.9Z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5ZM14 4v5h5M8 12h7M8 16h6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-before" viewBox="0 0 24 24"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></symbol>
+      <symbol id="i-after" viewBox="0 0 24 24"><path d="m9.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast"><div class="mast-inner frame">
+    <a class="brand" href="#main" aria-label="A3CD Newsroom">A3CD<span>.</span></a>
+
+    <nav aria-label="Main"><a href="#desk" data-t="desk">編輯台</a><a href="#analysis" data-t="trace">模型解析</a></nav>
+    <button id="language" class="language" type="button" aria-label="Switch to English" lang="en">EN</button>
+  </div></header>
+  <main class="frame" id="main">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow edition"><span class="edition-line"></span>S&amp;P 500 <span aria-hidden="true">/</span> <span data-t="simulator">2026 新聞決策模擬器</span></p>
+        <h1>Newsroom<span>.</span></h1>
+
+      </div>
+      <figure id="performance" class="market" tabindex="-1" aria-label="2026 策略累積報酬"></figure>
+    </div>
+    <section class="scenarios" aria-labelledby="sample-title">
+      <h2 id="sample-title"><svg class="icon"><use href="#i-book"/></svg><span data-t="templates">虛構新聞範本</span></h2>
+      <div class="scenario-options">
+        <div id="case-library" class="case-library" hidden>
+          <select id="ollama-cases" aria-label="選擇新聞範本"></select>
+        </div>
+        <button id="custom-story" class="chip custom" type="button" data-t="custom" disabled>自訂新聞</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="card editor" id="desk" aria-labelledby="desk-title">
+        <div class="section-head"><div class="section-icon ink"><svg class="icon"><use href="#i-edit"/></svg></div><h2 id="desk-title" data-t="desk">編輯台</h2></div>
+        <form id="form" novalidate>
+          <fieldset id="fields" disabled>
+            <label for="date"><span data-t="date">發布日期</span> <small data-t="clock">美東中午前</small></label>
+            <div class="date-controls"><input id="date" type="date" required><button id="prev" class="date-step" type="button" aria-label="上一個交易日"><svg class="icon"><use href="#i-before"/></svg></button><button id="next" class="date-step" type="button" aria-label="下一個交易日"><svg class="icon"><use href="#i-after"/></svg></button></div>
+            <label for="headline"><span data-t="headline">新聞標題</span> <small data-t="inputNote">詞典支援英文</small></label>
+            <input id="headline" type="text" maxlength="240" autocomplete="off" required data-p="phTitle">
+            <label for="excerpt" data-t="excerpt">新聞摘要</label>
+            <textarea id="excerpt" rows="3" maxlength="1200" data-p="phBody"></textarea>
+            <div class="submit-row"><button class="primary" type="submit" id="run"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><i class="button-busy" aria-hidden="true"></i><span id="run-label">替換並模擬</span></button><span class="mode" id="mode"><span id="button-time" aria-hidden="true" hidden></span><span id="completion" role="status"></span></span></div>
+          </fieldset>
+        </form>
+        <p id="status" class="status-line" role="alert"></p>
+      </section>
+      <section class="card decision" aria-labelledby="decision-title" id="decision">
+        <div class="section-head"><div class="section-icon pale"><svg class="icon"><use href="#i-layers"/></svg></div><h2 id="decision-title" data-t="decision">持股決策</h2><a class="modeltag" href="#architecture"><span data-t="architectureLink">模型架構圖</span> <span aria-hidden="true">↘</span></a></div>
+        <div id="progress" class="process" hidden>
+          <div class="process-meta"><span id="step-count"></span><time id="elapsed" aria-hidden="true"></time></div>
+          <p id="step-title" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="process-rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="decision-body"><p class="placeholder" data-t="loading">正在載入歷史模型…</p></div>
+      </section>
+    </div>
+    <section class="replay" id="analysis" aria-labelledby="analysis-title">
+      <div class="major-head"><div><h2 id="analysis-title" data-t="trace">模型解析</h2></div><p id="trace-caption" hidden></p></div>
+      <section class="architecture" id="architecture" aria-labelledby="flow-title">
+        <div class="architecture-head">
+          <h3 id="flow-title" data-t="architectureTitle">A3CD 動態專家策略</h3>
+          <div class="architecture-actions">
+            <button id="flow-replay" type="button" disabled data-t="replaySteps">播放架構動畫</button>
+            <a href="./assets/architecture.pdf" target="_blank" rel="noopener"><span data-t="architecturePdf">完整架構 PDF</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div id="flow"></div>
+      </section>
+      <section id="expert-overview" class="experts expert-panel"></section>
+    </section>
+    <footer><span><span class="foot-mark">A3CD.</span> Newsroom</span><a href="#main" data-t="top">回到頂端</a></footer>
+  </main>
+  <noscript>請啟用 JavaScript 以執行瀏覽器中的模型。 Please enable JavaScript to run the model.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
